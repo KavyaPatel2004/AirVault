@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# AirVault
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+AirVault is a responsive trade-supply storefront concept for Advanced Air Parts Pty Ltd, based in Guildford, NSW. It presents HVAC spare parts, air filtration media, compressors, fan motors, capacitors, and refrigeration brassware for licensed Australian tradespeople.
 
-Currently, two official plugins are available:
+## Frontend
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React, TypeScript, Vite, and Tailwind CSS v4
+- Shared Tailwind layout components in `src/components/`:
+  - `Header` — responsive navigation header with logo, link routes prop, action buttons, and mobile menu drawer
+  - `Footer` — brand footer with navigation links and the Guildford NSW 2161 address; ABN and phone are omitted until supplied
+  - `Button` — reusable primary, secondary, outline, and text button/link component with configurable label and icons
+  - `Input` — accessible text/search/email/tel input component with label, helper text, icon, and validation error state
+  - `Modal` — accessible dialog with Escape/backdrop close, scroll lock, and flexible footer/content
+  - `StickyCallButton` — responsive sticky trade-support link (can be configured as a telephone link when a number is supplied)
+  - `Logo` — shared AirVault brand mark and wordmark
+- Delivery messaging for Australia Post and StarTrack
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Checks
+
+```sh
+npm run lint
+npm run build
+```
+
+The current frontend is a presentation layer. Product data, authentication, trade pricing, order placement, and shipping integrations are not connected to backend APIs yet.
